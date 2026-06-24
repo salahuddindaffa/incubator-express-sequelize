@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+
+<body>
+    <%- include('navbar') %>
+    <div class="container mt-4">
+        <div class="mx-auto " style="max-width: 700px;">
+            <h3>CREATE NEW INCUBATOR</h3>
+            <form action="/incubators/add" method="post">
+                <div class="mb-3">
+                    <label>The name of incubator?</label>
+                    <input type="text" name="name" class="form-control">
+                </div>
+                <div>
+                    <label >The location of incubators</label>
+                    <input type="text" name="location" class="form-control">
+                </div>
+                <div>
+                    <label > The level of incubators?</label>
+                    <br>
+                    <input type="radio" name="level" value="International">
+                    <label >International</label>
+                    <br>
+                    <input type="radio" name="level" value="National">
+                    <label >National</label>
+                    <br>
+                    <input type="radio" name="level" value="Province">
+                    <label >Province</label>
+                </div>
+                <div>
+                    <input type="submit" class="btn btn-primary" value="Submit">
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

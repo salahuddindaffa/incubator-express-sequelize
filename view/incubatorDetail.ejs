@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+   <div>
+                <ul class="nav nav-pills">
+        <li class="nav-item">
+            <a class="nav-link <%= page === 'The Incubators' ?'active':'' %>"href="/">The Incubators</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link  <%= page === 'Add New Incubators'?'active':'' %>"  href="/incubators/add">Add New Incubators</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link <%= page === 'Incubators Detail'? 'active':'' %>" href="/incubators/<%= data[0].id %>"> Incubators Detail  </a>
+        </li>
+   
+        </ul>
+    </div>
+    
+    <div class="container mt-4">
+        <div class="mx-auto" style="max-width: 700px;">
+            <h1><%= data[0].name %></h1>
+            <br>
+            <h3>Code of incubator : <%= data[0].code %></h3>
+            <br>
+            <label style="font-size: large;" >clik <a href="/incubators/<%= data[0].id %>/startUp/add" class="btn btn-primary">
+               Add
+            </a> to add startUp</label>
+            <br>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Start-Up Name</th>
+                        <th>Founder Name</th>
+                        <th>Age</th>
+                        <th>Education</th>
+                        <th>Role of Founder</th>
+                        <th>valuation</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data[0].StartUps.forEach(obj => { %>
+                    <tr>
+                        <td><%= obj.startUpName %></td>
+                        <td><%= obj.founderName %></td>
+                        <td><%= obj.age %></td>
+                        <td><%= obj.educationOfFounder %></td>
+                        <td><%= obj.roleOfFounder %></td>
+                        <td><%= obj.valuation %></td>
+                        <td>
+                            <a href="/incubators/<%= data[0].id %>/startUp/<%= obj.id %>/edit" class="btn btn-primary">Edit</a>
+                            <a href="/incubators/<%= data[0].id %>/startUp/<%= obj.id %>/delete" class="btn btn-danger">Delete</a>
+                        </td>
+                     </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+            
+            <label style="font-size: larger;"> Valuation All Start-Up :
+                <%= data[0].totalValuation %>
+            </label>    
+
+
+           
+
+        </div>
+
+    </div>
+</body>
+</html>

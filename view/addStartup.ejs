@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container mt-5" >
+        <div class="mx-auto" style="max-width: 800px;;">
+            <h1>Add new Start-Up</h1>
+            <div >
+                <label style="font-size: large" class="fw-bold"> Incubator Name :</label>
+                <label style="font-size: large " class="fw-bold"> <%= data.name %></label>
+            </div>
+            <form action="/incubators/<%= data.id %>/startUp/add" method="post">
+                <div style="display: flex; gap: 20px;">
+                    <div style="width: 300px;">
+                    <label > Start-Up Name</label>
+                    <input type="text" name="startUpName" class="form-control">
+                </div>
+                <div style="width: 300px;">
+                    <label >Education Of Founder</label>
+                    <select name="educationOfFounder" class="form-control">
+                        <option value="SMA">SMA</option>
+                        <option value="S1">S1</option>
+                        <option value="S2">S2</option>
+                        <option value="S3">S3</option>
+                    </select>
+                </div>
+                </div>
+                
+                <br>
+                <div style="display: flex; gap: 20px;">
+                    <div style="width: 300px;">
+                    <label >Founder Name</label>
+                    <input type="text" name="founderName" class="form-control">
+                </div>
+                <div style="width: 300px;">
+                    <label > Role Of Founder</label>
+                    <br>
+                    <input type="radio" name="roleOfFounder" value="Hustler">
+                        <label>Hustler</label>
+
+                        <input type="radio" name="roleOfFounder" value="Hipster">
+                        <label>Hipster</label>
+
+                        <input type="radio" name="roleOfFounder" value="Hacker">
+                        <label>Hacker</label>
+                </div>
+                </div>
+                    <br>
+                    <div style="display: flex; gap: 20px;">
+                        <div style="width: 300px;">
+                         <label >Date Found</label>
+                         <input type="date" name="dateFound" class="form-control">
+                    </div>
+                   <div style=" width: 300px;">
+                    <label > Valuation</label>
+                    <input type="text" name="valuation" class="form-control">
+                   </div>            
+                </div>
+                <br>
+                <div>
+                    <input type="submit" class="btn btn-primary" value="Add Start-Up">
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

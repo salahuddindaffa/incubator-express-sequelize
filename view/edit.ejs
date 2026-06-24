@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Startup</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h2>Edit Startup</h2>
+
+    <form action="/incubators/<%= startup.IncubatorId %>/startUp/<%= startup.id %>/edit" method="POST">
+
+        <div class="mb-3">
+            <label>Startup Name</label>
+            <input
+                type="text"
+                name="startUpName"
+                class="form-control"
+                value="<%= startup.startUpName %>"
+            >
+        </div>
+
+        <div class="mb-3">
+            <label>Founder Name</label>
+            <input
+                type="text"
+                name="founderName"
+                class="form-control"
+                value="<%= startup.founderName %>"
+            >
+        </div>
+
+        <div class="mb-3">
+            <label>Date Found</label>
+            <input
+                type="date"
+                name="dateFound"
+                class="form-control"
+                value="<%= startup.dateFound.toISOString().split('T')[0] %>"
+            >
+        </div>
+
+        <div class="mb-3">
+            <label>Education</label>
+            <select name="educationOfFounder" class="form-select">
+
+                <option
+                    value="SMA"
+                    <%= startup.educationOfFounder === 'SMA' ? 'selected' : '' %>>
+                    SMA
+                </option>
+
+                <option
+                    value="S1"
+                    <%= startup.educationOfFounder === 'S1' ? 'selected' : '' %>>
+                    S1
+                </option>
+
+                <option
+                    value="S2"
+                    <%= startup.educationOfFounder === 'S2' ? 'selected' : '' %>>
+                    S2
+                </option>
+
+                <option
+                    value="S3"
+                    <%= startup.educationOfFounder === 'S3' ? 'selected' : '' %>>
+                    S3
+                </option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Role Of Founder</label>
+
+            <select name="roleOfFounder" class="form-select">
+
+                <option
+                    value="Hustler"
+                    <%= startup.roleOfFounder === 'Hustler' ? 'selected' : '' %>>
+                    Hustler
+                </option>
+
+                <option
+                    value="Hipster"
+                    <%= startup.roleOfFounder === 'Hipster' ? 'selected' : '' %>>
+                    Hipster
+                </option>
+
+                <option
+                    value="Hacker"
+                    <%= startup.roleOfFounder === 'Hacker' ? 'selected' : '' %>>
+                    Hacker
+                </option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Valuation</label>
+            <input
+                type="number"
+                name="valuation"
+                class="form-control"
+                value="<%= startup.valuation %>"
+            >
+        </div>
+
+        <button class="btn btn-primary">
+            Update
+        </button>
+
+        <a href="/incubators/<%= startup.IncubatorId %>"
+           class="btn btn-secondary">
+           Back
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
