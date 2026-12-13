@@ -1,17 +1,29 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=24159535&assignment_repo_type=AssignmentRepo)
-# The Incubator
+# The Incubator (Express + Sequelize)
 
-Competencies and Tools :
-- OOP
-- MVC Asynchronous
-- Schema
-- PostgreSQL
+Aplikasi web The Incubator (server-side rendering EJS) dengan ORM Sequelize dan PostgreSQL.
+
+## Tech Stack
+- Node.js
 - Express
 - EJS
-- Promise	
-- Sequelize
+- Sequelize (migration & seeder)
+- PostgreSQL
 
-Biasakan commit setiap release dan push pada jam 12 siang, jam 6 sore dan sebelum tidur.
+## Cara Menjalankan
+```bash
+npm install
+```
 
-Challenge ini di nilai 💯.
-Untuk melihat deadline silahkan cek spreadsheet standup.
+1. Sesuaikan kredensial database di `config/config.json`.
+2. Buat database, jalankan migration & seeder:
+```bash
+npx sequelize-cli db:create
+npx sequelize-cli db:migrate
+npx sequelize-cli db:seed:all
+```
+3. Jalankan aplikasi:
+```bash
+node app.js
+```
+
+Buka http://localhost:3000
